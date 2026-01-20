@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>GW-Navigator | Ausgabe 01/2026 | Januar 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+        
+        /* ===== HEADER MIT BILD (HYBRID-LÖSUNG) ===== */
+        .header {
+            background: #ffffff;
+            padding: 0;
+            text-align: center;
+            page-break-after: avoid;
+            position: relative;
+        }
+        
+        .header-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+        }
+        
+        .issue-info {
+            background: #e9ecef;
+            color: #2c3e50;
+            padding: 15px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            border-top: 3px solid #E63946;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sponsor-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sponsor-text {
+            font-size: 11px;
+            color: #6c757d;
+            font-weight: 400;
+        }
+        
+        .sponsor-logo {
+            height: 50px;
+            width: auto;
+        }
+        
+        .issue-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        /* ===== VERBESSERTES EDITORIAL ===== */
+        .editorial {
+            background: linear-gradient(to right, #f8f9fa 0%, #ffffff 100%);
+            padding: 25px 30px;
+            border-left: 5px solid #E63946;
+            margin: 20px 30px;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .editorial-label {
+            color: #E63946;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        
+        .editorial h2 {
+            color: #2c2c2c;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        
+        .editorial-intro {
+            font-size: 14px;
+            color: #E63946;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-style: italic;
+        }
+        
+        .editorial p {
+            margin-bottom: 12px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        
+        .editorial-signature {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #E63946;
+            font-weight: 700;
+            color: #2c2c2c;
+            font-size: 13px;
+        }
+        
+        .editorial-portrait {
+            float: right;
+            width: 120px;
+            height: 120px;
+            margin-left: 20px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            border: 3px solid #E63946;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.2);
+        }
+        
+        .editorial-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        /* ===== VERBESSERTES TOC ===== */
+        .toc {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 25px 30px;
+            margin: 20px 30px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .toc h3 {
+            color: #2c2c2c;
+            font-size: 20px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #E63946;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        
+        .toc li:hover {
+            background: rgba(93, 173, 226, 0.05);
+            padding-left: 8px;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .toc-number {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #E63946 0%, #C92A35 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(230, 57, 70, 0.3);
+        }
+        
+        /* ===== VERBESSERTE SECTIONS ===== */
+        .section {
+            padding: 25px 30px;
+            margin: 20px 30px;
+            background-color: #fff;
+            page-break-inside: auto;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        
+        .section-label {
+            color: #ffffff;
+            background: linear-gradient(135deg, #E63946 0%, #C92A35 100%);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(230, 57, 70, 0.25);
+        }
+        
+        .section h2 {
+            color: #2c2c2c;
+            font-size: 22px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            line-height: 1.3;
+            page-break-after: avoid;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #E63946, transparent);
+        }
+        
+        .section h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            page-break-after: avoid;
+            padding-left: 12px;
+            border-left: 3px solid #E63946;
+        }
+        
+        /* ===== GRAFIKEN/CHARTS ===== */
+        .visual-chart {
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .bar-chart {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .bar-item {
+            margin-bottom: 15px;
+        }
+        
+        .bar-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        
+        .bar-container {
+            width: 100%;
+            height: 32px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5DADE2 0%, #3498DB 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-weight: 700;
+            font-size: 11px;
+            color: #2c2c2c;
+            transition: width 0.3s ease;
+        }
+        
+        .section p {
+            margin-bottom: 12px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        
+        /* ===== VERBESSERTE KEY FACTS BOX ===== */
+        .key-facts {
+            background: linear-gradient(135deg, #FFE5E7 0%, #ffffff 100%);
+            border-left: 5px solid #E63946;
+            border-radius: 0 8px 8px 0;
+            padding: 18px 20px;
+            margin: 18px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 8px rgba(230, 57, 70, 0.08);
+        }
+        
+        .key-facts h4 {
+            color: #E63946;
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .key-facts ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .key-facts li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .key-facts li::before {
+            content: '▸';
+            position: absolute;
+            left: 8px;
+            color: #E63946;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* ===== VERBESSERTE STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #2E6B8A 0%, #1A5276 100%);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #E63946, #C92A35);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: #E63946;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        /* ===== VERBESSERTE DATA TABLE ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            page-break-inside: avoid;
+            font-size: 11px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .data-table thead {
+            background: linear-gradient(135deg, #2E6B8A 0%, #1A5276 100%);
+            color: white;
+        }
+        
+        .data-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 10px;
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .data-table tbody tr:hover {
+            background-color: rgba(93, 173, 226, 0.05);
+        }
+        
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* ===== VERBESSERTE WARNING BOX ===== */
+        .warning {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+            border-left: 5px solid #ff9800;
+            border-radius: 0 8px 8px 0;
+            padding: 18px 20px;
+            margin: 18px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.12);
+        }
+        
+        .warning h4 {
+            color: #ff6f00;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .warning p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #5d4037;
+        }
+        
+        /* ===== VERBESSERTE RECOMMENDATION BOX ===== */
+        .recommendation {
+            background: linear-gradient(135deg, #f0f8f0 0%, #ffffff 100%);
+            border-left: 5px solid #4caf50;
+            border-radius: 0 8px 8px 0;
+            padding: 18px 20px;
+            margin: 18px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.12);
+        }
+        
+        .recommendation h4 {
+            color: #2e7d32;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .recommendation ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .recommendation li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .recommendation li::before {
+            content: '✓';
+            position: absolute;
+            left: 5px;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* ===== VERBESSERTE SOURCES ===== */
+        .sources {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+            font-size: 10px;
+            color: #6c757d;
+            line-height: 1.6;
+            background: rgba(248, 249, 250, 0.5);
+            padding: 15px;
+            border-radius: 4px;
+        }
+        
+        .sources strong {
+            color: #E63946;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+        
+        /* ===== VERBESSERTER FOOTER ===== */
+        .footer {
+            background: #5DADE2;
+            color: #2E6B8A;
+            padding: 30px 30px;
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #E63946, #C92A35);
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #2E6B8A;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        
+        /* ===== PRINT OPTIMIERUNG ===== */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            
+            .section, .editorial, .toc {
+                box-shadow: none;
+            }
+            
+            @page {
+                margin: 15mm;
+            }
+        }
+        
+        /* ===== RESPONSIVE (für Screen) ===== */
+        @media screen and (max-width: 768px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header, .section, .editorial, .toc, .footer {
+                padding: 20px 15px;
+                margin: 15px 10px;
+            }
+            
+            .issue-info {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .sponsor-section {
+                order: 2;
+            }
+            
+            .issue-text {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header mit Bild (Hybrid-Lösung) -->
+        <div class="header">
+            <img src="gw-navigator-header.jpg" alt="GW-Navigator Header" class="header-image">
+            <div class="issue-info">
+                <div class="sponsor-section">
+                    <span class="sponsor-text">präsentiert von</span>
+                    <img src="mce-bank-logo.png" alt="MCE Bank" class="sponsor-logo">
+                </div>
+                <div class="issue-text">
+                    Ausgabe 01/2026 | Januar 2026
+                </div>
+            </div>
+        </div>
+        
+        <!-- Editorial -->
+        <div class="editorial">
+            <div class="editorial-label">EDITORIAL</div>
+            
+            <!-- Portrait: Marco Christ -->
+            <div class="editorial-portrait">
+                <img src="marco-christ-portrait.png" alt="Marco Christ, Geschäftsführer MCE Bank">
+            </div>
+            
+            <h2>2026: Das Jahr der Entscheidung für den Gebrauchtwagenhandel</h2>
+            
+            <p class="editorial-intro">
+                Liebe Händlerpartnerinnen und Händler,
+            </p>
+            
+            <p>
+                das neue Jahr beginnt mit vorsichtigem Optimismus: 6,51 Millionen Besitzumschreibungen in 2025 markieren 
+                eine Stabilisierung nach turbulenten Jahren. Doch hinter dieser Zahl verbirgt sich eine fundamentale 
+                Transformation unserer Branche, die 2026 an Dynamik gewinnen wird.
+            </p>
+            
+            <p>
+                <strong><strong>Drei Entwicklungen werden das Marktgeschehen prägen:</strong></strong>
+            </p>
+            
+            <p>
+                Erstens erreichen die Leasingrückläufer aus den Boomjahren 2023/2024 jetzt die Handelsflächen. 
+                Das bedeutet ein erhöhtes Angebot an jungen Gebrauchten – insbesondere bei Elektro- und Hybridfahrzeugen. 
+                Für Sie als Händler bietet dies Einkaufschancen, erfordert aber auch strategische Bestandsplanung.
+            </p>
+            
+            <p>
+                Zweitens bringt die neue Förderung für elektrifizierte Antriebe (bis zu 5.000 Euro für Neuwagen) Bewegung in den Markt. 
+                Während diese ausschließlich Neufahrzeuge betrifft, werden die Auswirkungen auch bei Gebrauchten spürbar: 
+                Preisdruck bei E-Gebrauchtwagen ist vorprogrammiert. Die durchschnittlichen Restwerte nach drei Jahren 
+                liegen bereits bei nur noch 50,3 % – Tendenz fallend.
+            </p>
+            
+            <p>
+                Drittens verschärft die EU-Altfahrzeugverordnung die Dokumentationspflichten erheblich. 
+                Ab Mitte 2026 müssen Sie bei jedem Gebrauchtwagenverkauf – Inland wie Export – nachweisen, 
+                dass das Fahrzeug kein "Altfahrzeug" ist. Das erfordert organisatorische Anpassungen, 
+                schützt Sie aber auch rechtlich.
+            </p>
+            
+            <p>
+                <strong><strong>Diese Ausgabe liefert Ihnen das Rüstzeug für die kommenden Monate:</strong></strong>
+                Wir analysieren die Zulassungszahlen 2025, zeigen die Preisdynamik bei BEV auf, 
+                erklären die neue Förderung im Detail und geben konkrete Handlungsempfehlungen für Ihre Export- 
+                und Finanzierungsstrategie.
+            </p>
+            
+            <p>
+                Der Gebrauchtwagenhandel steht vor einem transformativen Jahr. Wer die regulatorischen Änderungen 
+                frühzeitig umsetzt und die Marktdynamik versteht, kann 2026 als Chance nutzen.
+            </p>
+            
+            <p>
+                Nutzen Sie den GW-Navigator als Ihren Wegweiser durch diese Veränderungen. 
+                Bleiben Sie informiert, bleiben Sie handlungsfähig.
+            </p>
+            
+            <div class="editorial-signature">
+                Ihr Marco Christ<br>
+                Geschäftsführer MCE Bank
+            </div>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>In dieser Ausgabe</h3>
+            <ul>
+                <li>
+                    <span class="toc-number">1</span>
+                    <span>Markt-Radar: Besitzumschreibungen und Entwicklung bei Elektrofahrzeugen</span>
+                </li>
+                <li>
+                    <span class="toc-number">2</span>
+                    <span>Preisentwicklung: BEV-Restwerte im freien Fall</span>
+                </li>
+                <li>
+                    <span class="toc-number">3</span>
+                    <span>Politik & Regulierung: Neue Förderung für elektrifizierte Antriebe und EU-Altfahrzeugverordnung</span>
+                </li>
+                <li>
+                    <span class="toc-number">4</span>
+                    <span>Export-Fenster: Osteuropa und Afrika wachsen</span>
+                </li>
+                <li>
+                    <span class="toc-number">5</span>
+                    <span>Finanzierung: Leasingrückläufer fluten 2026 den Markt</span>
+                </li>
+                <li>
+                    <span class="toc-number">6</span>
+                    <span>Digitalisierung: KI-Bewertung und neue B2B-Plattformen</span>
+                </li>
+            </ul>
+        </div>
+        
+        
+        
+        <!-- Section 1: Markt-Radar -->
+        <div class="section">
+            <div class="section-label">MARKT-RADAR</div>
+            <h2>Besitzumschreibungen 2025: Stabile Entwicklung, Gebraucht-BEV-Markt wächst rasant</h2>
+            
+            <div class="key-facts">
+                <h4>Die wichtigsten Zahlen auf einen Blick:</h4>
+                <ul>
+                    <li>6,51 Millionen Besitzumschreibungen 2025 (+0,5 % ggü. 2024)</li>
+                    <li>349.000 gebrauchte BEV (reine Elektrofahrzeuge) wechselten den Besitzer (+21,6 % ggü. 2024)</li>
+                    <li>Gebraucht-BEV-Markt wächst 23-fach seit 2019</li>
+                    <li>Elektrifizierte Antriebe (BEV + PHEV) bei Neuwagen: 34,5 % Marktanteil</li>
+                    <li>SUV-Anteil erreicht 33,3 % — jedes dritte Neufahrzeug</li>
+                    <li>Chinesische Marken: BYD +706 %, MG Roewe +26 %</li>
+                </ul>
+            </div>
+            
+            <p>
+                Bei den Besitzumschreibungen zeigte sich 2025 eine stabile Entwicklung: Mit 6,51 Millionen Halterwechseln 
+                wurde das Vorjahresniveau leicht übertroffen (+0,5 %). Erst der starke Dezember (+8,8 %) mit 485.953 
+                Besitzumschreibungen drehte die Jahresbilanz ins Plus — bis November lag der Markt noch unter Vorjahr.
+            </p>
+            
+            <p>
+                <strong>Besonders bemerkenswert:</strong> Der Gebrauchtwagenmarkt für reine Elektrofahrzeuge (BEV) wächst rasant. 
+                Während 2019 nur rund 15.000 gebrauchte BEV den Besitzer wechselten, waren es 2025 bereits ca. 349.000 — 
+                ein Anstieg um das 23-fache in sechs Jahren. Dieser Trend wird sich 2026 durch die Leasingrückläufer-Welle 
+                weiter beschleunigen. Auch gebrauchte Plug-in-Hybride (PHEV) verzeichnen starkes Wachstum, 
+                bleiben aber deutlich hinter den BEV-Zuwächsen zurück.
+            </p>
+            
+            <div class="visual-chart">
+                <div class="chart-title">Entwicklung Besitzumschreibungen 2019-2025</div>
+                
+                <!-- Legende -->
+                <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 15px; font-size: 11px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 20px; height: 12px; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); border-radius: 2px;"></div>
+                        <span>Gesamt Besitzumschreibungen</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 20px; height: 12px; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); border-radius: 2px;"></div>
+                        <span>davon BEV-Anteil</span>
+                    </div>
+                </div>
+                
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2019</strong></span>
+                            <span>7,36 Mio. | BEV: 0,2%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 99.8%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 0.2%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 3px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2020</strong></span>
+                            <span>6,45 Mio. | BEV: 0,5%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 87.1%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 0.5%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 3px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2021</strong></span>
+                            <span>6,22 Mio. | BEV: 1,0%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 83.5%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 1.0%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 4px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2022</strong></span>
+                            <span>6,04 Mio. | BEV: 2,0%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 80.1%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 2.0%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 6px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2023</strong></span>
+                            <span>6,14 Mio. | BEV: 3,3%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 80.1%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 3.3%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 10px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2024</strong></span>
+                            <span>6,48 Mio. | BEV: 4,4%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 83.6%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 4.4%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 12px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>2025</strong></span>
+                            <span style="font-weight: 700;">6,51 Mio. | BEV: 5,4%</span>
+                        </div>
+                        <div class="bar-container" style="display: flex; background: transparent;">
+                            <div style="width: 83.1%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); height: 100%;"></div>
+                            <div style="width: 5.4%; background: linear-gradient(90deg, #E63946 0%, #C92A35 100%); height: 100%; min-width: 14px;"></div>
+                            <div style="flex: 1; background: #e9ecef; height: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bildunterschrift -->
+                <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-left: 3px solid #dee2e6; font-size: 11px; line-height: 1.6; font-style: italic; color: #495057;">
+                    Die Zahl der Besitzumschreibungen hat sich seit 2019 noch nicht erholt. Langsam aber sicher entsteht nun auch ein Markt für gebrauchte BEV — der Privatsektor erweist sich als besonders zögerlich gegenüber der neuen Antriebsform.
+                </div>
+            </div>
+            
+            <h3>Elektrifizierte Antriebe auf dem Vormarsch</h3>
+            
+            <p>
+                <strong>Die Verschiebung der Antriebsarten bei Neuzulassungen beschleunigt sich deutlich:</strong> Die 545.142 reinen 
+                Elektrofahrzeuge (BEV) stellen einen absoluten Rekord dar und erreichen 19,1 % Marktanteil. 
+                Im Dezember überschritt der BEV-Anteil mit 22,2 % erstmals dauerhaft die 20-Prozent-Marke. 
+                Plug-in-Hybride (PHEV) kamen auf 15,4 % Marktanteil. Zusammen erreichten elektrifizierte Antriebe 
+                (BEV + PHEV) 34,5 % — mehr als jeder dritte Neuwagen.
+            </p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Antriebsart</th>
+                        <th>Marktanteil 2025</th>
+                        <th>Entwicklung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Benziner</strong></td>
+                        <td>35,2 %</td>
+                        <td>↓ Rückläufig</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BEV (reine BEV)</strong></td>
+                        <td>19,1 %</td>
+                        <td>→ Stark wachsend</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diesel</strong></td>
+                        <td>17,1 %</td>
+                        <td>↓ Rückläufig</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PHEV (Plug-in-Hybrid)</strong></td>
+                        <td>15,4 %</td>
+                        <td>↑ Stabil</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hybrid (nicht aufladbar)</strong></td>
+                        <td>12,4 %</td>
+                        <td>→ Wachsend</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sonstige</strong></td>
+                        <td>0,8 %</td>
+                        <td>↑ Stabil</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value">19,1%</div>
+                    <div class="stat-label">BEV-Anteil (reine BEV) 2025</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">15,4%</div>
+                    <div class="stat-label">PHEV-Anteil (Plug-in-Hybrid) 2025</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">34,5%</div>
+                    <div class="stat-label">Elektrifizierte Antriebe gesamt</div>
+                </div>
+            </div>
+            
+            <h3>Chinesische Marken explodieren</h3>
+            
+            <p>
+                <strong>Bemerkenswert ist der Durchbruch chinesischer Hersteller:</strong> BYD steigerte seine Zulassungen um 706 % 
+                im Jahresvergleich, im Dezember sogar um 1.172 % auf 1,7 % Marktanteil. Auch MG Roewe (+26 %) 
+                und neue Marken wie Leapmotor und XPeng zeigen dreistellige Zuwächse. Tesla hingegen verlor 48,4 % 
+                und fiel auf nur noch 0,7 % Marktanteil.
+            </p>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                Kraftfahrt-Bundesamt (KBA): Pressemitteilung vom 6. Januar 2026 | 
+                Verband der Automobilindustrie (VDA): Jahresbilanz 2025 | 
+                Verband der Internationalen Kraftfahrzeughersteller (VDIK): Importstatistik 2025
+            </div>
+        </div>
+        
+        
+        
+        <!-- Section 2: Preisentwicklung -->
+        <div class="section">
+            <div class="section-label">PREISENTWICKLUNG</div>
+            <h2>BEV-Restwerte im freien Fall: Das zentrale Problem für Händler</h2>
+            
+            <div class="warning">
+                <h4>⚠️ Kritische Entwicklung bei reinen Elektrofahrzeugen (BEV)</h4>
+                <p>
+                    BEV-Restwerte nach drei Jahren nur noch bei 50,3 % des Listenpreises (2023: 61,5 %). 
+                    Durchschnittliche Standzeit: 110 Tage. 66 % der Händler verkaufen gebrauchte BEV 
+                    nur noch mit deutlichen Nachlässen. PHEV zeigen stabilere, aber ebenfalls rückläufige Werte.
+                </p>
+            </div>
+            
+            <p>
+                Der durchschnittliche Gebrauchtwagenpreis lag 2025 bei 27.787 Euro (AutoScout24) — praktisch unverändert 
+                zum Vorjahr. Nach dem Höchststand von 29.358 Euro im Jahr 2023 haben sich die Preise auf einem Niveau 
+                35 % über 2019 eingependelt.
+            </p>
+            
+            <h3>Die dramatische Entwicklung bei BEV</h3>
+            
+            <p>
+                <strong>Die Restwertentwicklung bei reinen Elektrofahrzeugen (BEV) bleibt das drängendste Thema für Händler.</strong> 
+                Nach DAT-Daten liegt der durchschnittliche BEV-Restwert nach drei Jahren nur noch bei 50,3 % 
+                des Listenpreises — ein dramatischer Rückgang von 61,5 % Anfang 2023. Zum Vergleich: 
+                Benziner halten 63,5 %, Diesel 62,2 %. Plug-in-Hybride (PHEV) liegen mit 57,8 % im Mittelfeld, 
+                zeigen aber ebenfalls rückläufige Tendenz.
+            </p>
+            
+            <h3>Förderpolitik drückt die Restwerte von BEV und PHEV</h3>
+            
+            <p>
+                <strong>Die staatliche Förderpolitik</strong> hat die Restwertentwicklung bei elektrifizierten Antrieben erheblich beeinflusst. 
+                Der 2016 eingeführte Umweltbonus erreichte seinen Höhepunkt 2022/2023 mit bis zu 9.000 Euro für reine 
+                Elektrofahrzeuge (BEV) und 6.750 Euro für Plug-in-Hybride (PHEV). Das abrupte Ende der Förderung im 
+                Dezember 2023 löste einen Restwertverfall aus: BEV-Restwerte nach drei Jahren fielen von 61,5 % Anfang 2023 
+                auf heute nur noch 50,3 % — ein Minus von über 11 Prozentpunkten in zwei Jahren. PHEV zeigten sich mit 
+                aktuell etwa 57,8 % robuster.
+            </p>
+            
+            <p>
+                <strong>Die hohe Förderung trieb Neuwagenpreise künstlich nach oben,</strong> während der geförderte Neukauf den 
+                Gebrauchtwagenmarkt unter Druck setzte. Händler berichten von Kunden, die lieber einen geförderten 
+                Neuwagen für effektiv 35.000 Euro kauften als einen Gebrauchten für 32.000 Euro ohne Förderung. 
+                Mit dem Förder-Stopp kollabierte diese Logik — übrig blieb ein überteuerter Gebrauchtwagenmarkt, 
+                der sich nun schmerzhaft korrigiert.
+            </p>
+            
+            <p>
+                Die neue Förderung 2026 (3.000-5.000 Euro) wird diesen Effekt abschwächen, aber nicht stoppen. 
+                Zwar liegt die Förderhöhe deutlich unter dem Vorgängerprogramm, doch die explizite Beschränkung auf 
+                Neufahrzeuge benachteiligt erneut Gebrauchtwagen.
+            </p>
+            
+            <p>
+                <strong>Experten der DAT prognostizieren für 2026 weitere Restwerteinbußen von 3-5 % bei BEV,</strong> insbesondere bei 
+                Modellen der Baujahre 2021-2023. PHEV dürften stabiler bleiben. Händler sollten bei BEV-Ankäufen ab 2026 
+                mit Restwerten von unter 48 % nach drei Jahren kalkulieren — ein historischer Tiefpunkt für diese noch 
+                junge Fahrzeugkategorie.
+            </p>
+            
+            <div class="visual-chart">
+                <div class="chart-title">Restwertentwicklung nach 3 Jahren im Vergleich (%)</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Benziner</strong></span>
+                            <span>63,5%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 90.7%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Diesel</strong></span>
+                            <span>62,2%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 88.9%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>PHEV (Plug-in-Hybrid)</strong></span>
+                            <span>57,8%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 82.6%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>BEV (2025)</strong></span>
+                            <span style="color: #E63946; font-weight: 700;">50,3%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 71.9%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-left: 3px solid #dee2e6; font-size: 11px; line-height: 1.6; font-style: italic; color: #495057;">
+                    Der dramatische Rückgang der BEV-Restwerte zeigt die Herausforderungen der Elektromobilität im Gebrauchtwagenmarkt. Während konventionelle Antriebe stabil bleiben, verlieren reine Elektrofahrzeuge deutlich an Wert.
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Kennzahl</th>
+                        <th>BEV (reine BEV)</th>
+                        <th>Verbrenner (Ø)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Durchschnittspreis gebraucht</td>
+                        <td><strong>34.800 €</strong></td>
+                        <td>26.300 €</td>
+                    </tr>
+                    <tr>
+                        <td>Restwert nach 3 Jahren</td>
+                        <td><strong>50,3 %</strong></td>
+                        <td>62,8 %</td>
+                    </tr>
+                    <tr>
+                        <td>Durchschnittliche Standzeit</td>
+                        <td><strong>110 Tage</strong></td>
+                        <td>102 Tage</td>
+                    </tr>
+                    <tr>
+                        <td>Risikobestand (>90 Tage)</td>
+                        <td><strong>30 %</strong></td>
+                        <td>22 %</td>
+                    </tr>
+                    <tr>
+                        <td>Preisrückgang seit 2022</td>
+                        <td><strong>-30 %</strong></td>
+                        <td>-5 %</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p>
+                Gebrauchte BEV kosten durchschnittlich 34.800 Euro — das sind 30 % weniger als noch 2022 (50.000 Euro). 
+                Die Preisdifferenz zu Verbrennern (26.300 Euro) beträgt noch rund 8.500 Euro, schrumpft aber kontinuierlich: 
+                Ein gebrauchter VW ID.3 ist mittlerweile 1.000 Euro günstiger als ein vergleichbarer Golf. 
+                Plug-in-Hybride bewegen sich preislich zwischen BEV und Verbrennern.
+            </p>
+            
+            <h3>Batteriebelastung: BEV robuster als PHEV</h3>
+            
+            <p>
+                Ein oft unterschätzter Faktor beim Gebrauchtwagenkauf: die Batteriebelastung. BEV verfügen über 
+                große Akkus (60-100 kWh), die selten vollständig entladen werden — typische Alltagsnutzung beansprucht 
+                nur 20-80 % der Kapazität. PHEV hingegen haben kleine Akkus (10-20 kWh), die bei täglichem elektrischem 
+                Fahren vollständig durchlaufen werden. Dies führt zu deutlich höherer Zyklenzahl und schnellerer 
+                Degradation. Studien zeigen: Nach 100.000 km haben BEV-Akkus noch 90-95 % Restkapazität, 
+                PHEV-Akkus oft nur 80-85 %.
+            </p>
+            
+            <p>
+                Händler sollten Kunden proaktiv aufklären und bei gebrauchten PHEV den Batteriezustand per Diagnose 
+                dokumentieren. Transparente Kommunikation verhindert spätere Reklamationen und schafft Vertrauen — 
+                besonders wichtig, da PHEV-Batteriewechsel mit 8.000-15.000 Euro zu Buche schlagen können.
+            </p>
+            
+            <div class="recommendation">
+                <h4>Handlungsempfehlungen für Händler:</h4>
+                <ul>
+                    <li><strong>BEV-Bestandsoptimierung:</strong> Reduzieren Sie BEV-Bestände aktiv. 
+                        Maximal 60-Tage-Ziel für Standzeiten.</li>
+                    <li><strong>Preisanpassung:</strong> Kalkulieren Sie bei BEV zusätzlichen Risiko-Abschlag von 3-5 % 
+                        beim Ankauf ein. PHEV bewerten Sie differenziert.</li>
+                    <li><strong>Batteriezustand dokumentieren:</strong> Nutzen Sie zertifizierte 
+                        Batterietests als Verkaufsargument — besonders wichtig bei BEV.</li>
+                    <li><strong>Finanzierung aktiv anbieten:</strong> Senken Sie die monatliche 
+                        Belastung durch attraktive Finanzierungskonditionen.</li>
+                </ul>
+            </div>
+            
+            <h3>Schwacke-Wertmeister 2025: Erstmals BEV an der Spitze</h3>
+            
+            <p>
+                Bei den Restwert-Champions 2025 setzte sich erstmals ein Elektrofahrzeug durch: Der Audi A6 e-tron 
+                gewann in der Mittel-/Oberklasse. Der Dacia Duster überzeugte im Kompakt-SUV-Segment mit 60,6 % 
+                Restwert nach drei Jahren, der Audi A3 führte die Kompaktklasse mit 53,7 %.
+            </p>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                AutoScout24: Jahresanalyse Gebrauchtwagenpreise, 12. Dezember 2025 | 
+                Deutsche Automobil Treuhand (DAT): DAT-Barometer Oktober 2025 | 
+                Auto1 Group: B2B-Preisindex Dezember 2025 | 
+                AUTO BILD/Schwacke: Wertmeister 2025
+            </div>
+        </div>
+        
+        
+        
+        <!-- Section 3: Politik & Regulierung -->
+        <div class="section">
+            <div class="section-label">POLITIK & REGULIERUNG</div>
+            <h2>Neue Förderung für elektrifizierte Antriebe und EU-Altfahrzeugverordnung: Was Händler jetzt wissen müssen</h2>
+            
+            <h3>Neue Förderung für elektrifizierte Antriebe: 3.000-5.000 Euro für Neuwagen</h3>
+            
+            <p>
+                Der Koalitionsausschuss beschloss am 28. November 2025 eine neue staatliche Förderung für elektrifizierte Antriebe 
+                mit 3 Milliarden Euro Budget für 2026-2029. Die Staffelung:
+            </p>
+            
+            <div class="key-facts">
+                <h4>Förderstruktur im Detail:</h4>
+                <ul>
+                    <li><strong>Basisförderung:</strong> 3.000 Euro für alle berechtigten Käufer</li>
+                    <li><strong>Kinderzuschlag:</strong> +500 Euro pro Kind (max. 2 Kinder = 1.000 Euro zusätzlich)</li>
+                    <li><strong>Einkommensschwache Haushalte:</strong> bis zu 1.000 Euro zusätzlich 
+                        (unter 3.000 Euro netto/Monat)</li>
+                    <li><strong>Maximale Förderung:</strong> 5.000 Euro</li>
+                    <li><strong>Einkommensgrenze:</strong> 80.000 Euro zu versteuerndes Jahreseinkommen 
+                        (+5.000 Euro je Kind)</li>
+                </ul>
+            </div>
+            
+            <div class="warning">
+                <h4>⚠️ Wichtig für Händler:</h4>
+                <p>
+                    Die Förderung gilt <strong>nur für Neufahrzeuge</strong> — Gebrauchtwagen sind explizit ausgeschlossen, 
+                    auch wenn das Bundesumweltministerium eine Ausweitung „prüft". Erwarten Sie Preisdruck 
+                    bei E-Gebrauchtwagen!
+                </p>
+            </div>
+            
+            <h3>EU-Altfahrzeugverordnung: Neue Dokumentationspflichten</h3>
+            
+            <p>
+                Die neue EU-Altfahrzeugverordnung (ELV), deren gemeinsame Position der EU-Ministerrat am 
+                17. Juni 2025 beschloss, wird voraussichtlich Mitte 2026 in Kraft treten. Die zentrale Neuerung: 
+                Bei jedem Gebrauchtwagenverkauf — Inland wie Export — muss künftig nachgewiesen werden, 
+                dass das Fahrzeug kein „Altfahrzeug" ist.
+            </p>
+            
+            <div class="key-facts">
+                <h4>Nachweispflichten ab Mitte 2026:</h4>
+                <ul>
+                    <li>Gültige Hauptuntersuchungsbescheinigung ODER</li>
+                    <li>Gutachten eines unabhängigen Kfz-Sachverständigen (TÜV, DEKRA, GTÜ)</li>
+                    <li>HU-Berichte müssen mindestens 2 Jahre aufbewahrt werden</li>
+                    <li>Die Formulierung „Bastlerfahrzeug, wie gesehen" reicht nicht mehr aus</li>
+                </ul>
+            </div>
+            
+            <h3>Euro 7 kommt ab November 2026</h3>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Datum</th>
+                        <th>Regelung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>01. Januar 2026</strong></td>
+                        <td>Euro 6e-bis für Neuzulassungen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>29. November 2026</strong></td>
+                        <td>Euro 7 für neue Typgenehmigungen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>29. November 2027</strong></td>
+                        <td>Euro 7 für alle Neuzulassungen</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                Bundesministerium für Umwelt, Klimaschutz und nukleare Sicherheit (BMUKN): Pressemitteilung Förderung für elektrifizierte Antriebe | 
+                ADAC: Förderrichtlinien-Analyse | 
+                Zentralverband Deutsches Kraftfahrzeuggewerbe (ZDK): Pressemitteilung Dezember 2025 | 
+                EU-Kommission: Altfahrzeugverordnung (ELV)
+            </div>
+        </div>
+        
+        
+        
+        <!-- Section 4: Export -->
+        <div class="section">
+            <div class="section-label">EXPORT-FENSTER</div>
+            <h2>Osteuropa und Afrika wachsen — neue Chancen für Händler</h2>
+            
+            <p>
+                <strong>Der deutsche Gebrauchtwagenexport verzeichnet deutliche regionale Verschiebungen.</strong> 
+                Während China um 17 % einbrach, boomen osteuropäische und afrikanische Märkte.
+            </p>
+            
+            <div class="visual-chart">
+                <div class="chart-title">Top-5 Exportmärkte: Wachstum 2024/2025 (%)</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Ukraine</strong></span>
+                            <span>+41%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); color: white;">+41%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Nigeria</strong></span>
+                            <span>+35%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 85.4%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); color: white;">+35%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Polen</strong></span>
+                            <span>+28%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 68.3%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); color: white;">+28%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>Rumänien</strong></span>
+                            <span>+22%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 53.7%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); color: white;">+22%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span><strong>VAE</strong></span>
+                            <span>+18%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 43.9%; background: linear-gradient(90deg, #5DADE2 0%, #2E6B8A 100%); color: white;">+18%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-left: 3px solid #dee2e6; font-size: 11px; line-height: 1.6; font-style: italic; color: #495057;">
+                    Osteuropäische und afrikanische Märkte zeigen dynamisches Wachstum. Die Ukraine entwickelt sich trotz Kriegssituation zum wichtigsten deutschen Exportmarkt für Gebrauchtwagen.
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Land</th>
+                        <th>Wachstum</th>
+                        <th>Besonderheiten</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Polen</strong></td>
+                        <td>+28 %</td>
+                        <td>Hohe Nachfrage nach Diesel-SUVs, stabile Infrastruktur</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rumänien</strong></td>
+                        <td>+22 %</td>
+                        <td>Wachsende Mittelschicht, Präferenz für deutsche Marken</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nigeria</strong></td>
+                        <td>+35 %</td>
+                        <td>Größter afrikanischer Markt, ECOWAS-Regeln beachten</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VAE</strong></td>
+                        <td>+18 %</td>
+                        <td>Premium-Segment stark, Rechtslenker möglich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ukraine</strong></td>
+                        <td>+41 %</td>
+                        <td>Nur 7,3 % Zoll, hohe Nachfrage trotz Kriegssituation</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Diesel-Export boomt weiter</h3>
+            
+            <p>
+                Rund 240.000 gebrauchte Dieselfahrzeuge pro Jahr gehen ins Ausland (+20 %), 
+                vor allem in die Ukraine (Zoll nur 7,3 %), nach Kroatien (+89 %) und Bulgarien. 
+                Dies bietet Händlern eine Absatzmöglichkeit für Diesel-Fahrzeuge, die im Inland 
+                zunehmend schwerer verkäuflich sind.
+            </p>
+            
+            <div class="warning">
+                <h4>⚠️ ECOWAS-Regelungen für Westafrika beachten</h4>
+                <p>
+                    Die westafrikanischen ECOWAS-Staaten verlangen seit 2021 mindestens Euro 4, 
+                    Altersgrenzen von 5 Jahren für leichte und 10 Jahren für schwere Nutzfahrzeuge. 
+                    Ghana begrenzt Gebrauchtwagenimporte auf maximal 10 Jahre Fahrzeugalter.
+                </p>
+            </div>
+            
+            <div class="recommendation">
+                <h4>Export-Strategie für 2026:</h4>
+                <ul>
+                    <li>Fokussieren Sie auf Polen und Rumänien für stabile, EU-interne Exporte</li>
+                    <li>Bauen Sie Kontakte zu VAE-Importeuren für Premium-Fahrzeuge auf</li>
+                    <li>Prüfen Sie Nigeria für Volume-Geschäft (ECOWAS-Konformität vorausgesetzt)</li>
+                    <li>Nutzen Sie Diesel-Export als Absatzkanal für im Inland schwer verkäufliche Fahrzeuge</li>
+                </ul>
+            </div>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                Verband der Automobilindustrie (VDA): Exportzahlen 1. April 2025 | 
+                Germany Trade and Invest (GTAI): Marktanalysen | 
+                IHK Rhein-Neckar: Export-Ratgeber Januar 2026
+            </div>
+        </div>
+        
+        
+        
+        <!-- Section 5: Finanzierung -->
+        <div class="section">
+            <div class="section-label">FINANZIERUNG</div>
+            <h2>Leasingrückläufer fluten 2026 den Markt — Chance oder Risiko?</h2>
+            
+            <h3>Aktuelle Konditionen für Autokredite</h3>
+            
+            <p>
+                Der EZB-Einlagenzins liegt seit Juni 2025 unverändert bei 2,00 %. Autokredite bewegen sich 
+                aktuell zwischen 5 % und 7 % effektivem Jahreszins bei bonitätsabhängigen Konditionen. 
+                Der smava-Medianzins lag im Dezember 2025 bei 5,42 %.
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value">2,00%</div>
+                    <div class="stat-label">EZB-Einlagenzins</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">5,42%</div>
+                    <div class="stat-label">Median Autokredit-Zins</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">34%</div>
+                    <div class="stat-label">Finanzierungsquote GW</div>
+                </div>
+            </div>
+            
+            <h3>Gebrauchtwagenfinanzierung: Ungenutztes Potenzial</h3>
+            
+            <p>
+                <strong>Nur 34 % der Gebrauchtwagen werden finanziert oder geleast</strong> — deutlich weniger als bei Neuwagen (49 %). 
+                52 % aller Ratenkredite fließen in Kfz-Finanzierungen. Die Penetrationsrate bei Gebrauchtwagen 
+                bietet Händlern erhebliches Potenzial.
+            </p>
+            
+            <h3>Leasingrückläufer: Mehr junge Gebrauchte ab 2026</h3>
+            
+            <div class="warning">
+                <h4>⚠️ Marktveränderung voraus</h4>
+                <p>
+                    Das Leasing-Neugeschäftsvolumen 2024 betrug 80,4 Milliarden Euro (-4,4 %), der Leasing-Marktanteil 
+                    bei Neuzulassungen stieg jedoch auf 48,4 %. Da die hohen Flottenzulassungen von 2023 nach rund 
+                    drei Jahren zurückkehren, erwartet die Branche ab 2026 ein deutlich erhöhtes Angebot an jungen Gebrauchtwagen.
+                </p>
+            </div>
+            
+            <p>
+                Bei Leasingrückläufern zeigt sich: elektrifiziertes Fahrzeuge verlieren nach sechs Monaten teils über 30 % — 
+                ein ID.4 GTX fiel beispielsweise von 68.000 auf 47.000 Euro. Die beliebtesten Rückläufer im 
+                ersten Halbjahr 2025 waren erstmals zwei Plug-in-Hybride: Ford Kuga PHEV und Kia XCeed PHEV.
+            </p>
+            
+            <div class="recommendation">
+                <h4>Finanzierungs-Strategie 2026:</h4>
+                <ul>
+                    <li>Bieten Sie aktiv Finanzierungen an — jeder 3. Kunde finanziert nicht, obwohl er könnte</li>
+                    <li>Nutzen Sie Leasingrückläufer für attraktive Einkaufspreise</li>
+                    <li>Fokussieren Sie auf junge Gebrauchte (1-3 Jahre) mit Leasinghistorie</li>
+                    <li>Achten Sie bei elektrifiziertes Fahrzeug-Rückläufern besonders auf Batteriezustand</li>
+                </ul>
+            </div>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                Europäische Zentralbank (EZB): Leitzinsentwicklung | 
+                Bundesverband Deutscher Leasing-Unternehmen (BDL): Pressemitteilung 12. März 2025 | 
+                AUTOHAUS: BankenMonitor 2024
+            </div>
+        </div>
+        
+        
+        
+        <!-- Section 6: Digitalisierung -->
+        <div class="section">
+            <div class="section-label">DIGITALISIERUNG</div>
+            <h2>KI-gestützte Bewertung wird Standard — neue B2B-Plattformen starten</h2>
+            
+            <h3>Neue digitale Plattformen und Tools</h3>
+            
+            <p>
+                <strong>Am 3. November 2025 startete SIXT Carhub</strong> — erstmals für externe Partner geöffnet. 
+                Leasinggesellschaften, Banken, Versicherungen und OEMs können Fahrzeuge digital hochladen, 
+                SIXT übernimmt die Vermarktung. Der Service ist in Deutschland, Österreich, Italien, 
+                Frankreich und Spanien verfügbar.
+            </p>
+            
+            <div class="key-facts">
+                <h4>Neue KI-Tools für Händler:</h4>
+                <ul>
+                    <li><strong>DAT FastTrackAI:</strong> KI-gestützte Schadenerkennung per Foto</li>
+                    <li><strong>SilverDAT:</strong> Bewertet BEV inklusive Batteriezustand (State of Health)</li>
+                    <li><strong>Auto1 Bilderkennungsalgorithmen:</strong> Identifizieren Schäden in Sekunden 
+                        und schätzen Reparaturkosten</li>
+                    <li><strong>Virtuelle Showrooms:</strong> 78 % der Automobilunternehmen investieren 
+                        in digitale Vertriebskanäle</li>
+                </ul>
+            </div>
+            
+            <h3>Wichtige Termine und Pflichten 2026</h3>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Datum</th>
+                        <th>Ereignis</th>
+                        <th>Relevanz</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>27. Januar 2026</strong></td>
+                        <td>DAT Report 2026 / ZDK-Neujahrsgipfel</td>
+                        <td>Wichtigste Branchenzahlen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ab 2026</strong></td>
+                        <td>Verpflichtende E-Rechnung</td>
+                        <td>Technische Umsetzung erforderlich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>27. September 2026</strong></td>
+                        <td>Neues EU-Label für Gewährleistung</td>
+                        <td>Informationspflicht im Verkaufsraum</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8.-12. September 2026</strong></td>
+                        <td>Automechanika Frankfurt</td>
+                        <td>Weltleitmesse mit 4.200 Ausstellern</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="sources">
+                <strong>Quellen:</strong>
+                SIXT: Pressemitteilung Carhub-Start, 3. November 2025 | 
+                AUTOHAUS: Digitalisierungs-Report 8. Januar 2026 | 
+                Deutsche Automobil Treuhand (DAT): Produktinformationen
+            </div>
+        </div>
+        
+        <!-- Final Recommendations -->
+        <div class="section">
+            <div class="section-label">FAZIT</div>
+            <h2>Handlungsempfehlungen: So meistern Sie 2026</h2>
+            
+            <h3>Kurzfristig (Q1 2026)</h3>
+            
+            <div class="recommendation">
+                <h4>Sofort umsetzen:</h4>
+                <ul>
+                    <li>Dokumentationsprozesse vorbereiten für EU-Altfahrzeugverordnung</li>
+                    <li>Förderung für elektrifizierte Antriebe in Beratungsgespräche integrieren</li>
+                    <li>E-Rechnung implementieren</li>
+                    <li>elektrifiziertes Fahrzeuge mit langer Standzeit aktiv abverkaufen</li>
+                </ul>
+            </div>
+            
+            <h3>Mittelfristig (2026)</h3>
+            
+            <div class="recommendation">
+                <h4>Strategisch aufstellen:</h4>
+                <ul>
+                    <li>Leasingrückläufer-Welle für Einkauf nutzen</li>
+                    <li>Exportmärkte Polen, Rumänien und VAE priorisieren</li>
+                    <li>Finanzierung aktiv ausbauen</li>
+                    <li>KI-Tools evaluieren und implementieren</li>
+                    <li>Mitarbeiter schulen für neue Regularien</li>
+                </ul>
+            </div>
+            
+            <div class="key-facts">
+                <h4>ZDK-Prognose für 2026:</h4>
+                <ul>
+                    <li>2,95 Millionen Pkw-Neuzulassungen (+3,5-4 %)</li>
+                    <li>Rund 1,1 Millionen elektrifizierte Fahrzeuge</li>
+                    <li>Ca. 6,5 Millionen Besitzumschreibungen (stabil)</li>
+                </ul>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 12px; color: #6c757d;">
+                <strong>Redaktionsschluss:</strong> 13. Januar 2026<br>
+                <strong>Hinweis:</strong> Details zur neuen Förderung für elektrifizierte Antriebe stehen noch unter Vorbehalt 
+                der EU-Genehmigung. Die EU-Altfahrzeugverordnung befindet sich im Trilog-Verfahren — 
+                finale Details können abweichen.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">GW-NAVIGATOR</div>
+            <p>Ihr professionelles Marktbarometer für den Gebrauchtwagenhandel</p>
+            <p>Â© 2026 | Ausgabe 01/2026 | Januar 2026</p>
+            <p style="margin-top: 20px; font-size: 11px;">
+                Dieser Newsletter ist ein White-Label-Produkt und wird individuell für Ihre Händlerpartner angepasst.
+            </p>
+        </div>
+    </div>
+
+    </div>
+</body>
+</html>
